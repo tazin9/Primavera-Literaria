@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primavera Literária | Academia Cassiense de Letras</title>
+
+    <!-- Metatags Open Graph -->
+    <meta property="og:title" content="Primavera Literária | Academia Cassiense de Letras" />
+    <meta property="og:description" content="Aproxime-se da literatura e ouça poesias através de nossa iniciativa espalhada pela cidade." />
+    <meta property="og:image" content="https://academia-de-letras-cassia.netlify.app/assets/images/logo-vem-ai-final.jpg" />
+    <meta property="og:url" content="https://academia-de-letras-cassia.netlify.app/" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KTRG804HR0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KTRG804HR0');
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/logo-academia.png">
+    
+    <!-- Google Fonts: Inter para uma tipografia limpa e moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/pt_BR/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <div class="top-banner">
+        <img src="assets/images/logo-vem-ai-final.webp" alt="Banner Primavera Literária">
+    </div>
+
+    <header class="header">
+        <div class="container header-container">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <a href="#" class="logo-link" onclick="document.querySelector('[data-tab=\'tab-sobre\']').click(); window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                <img src="assets/images/logo-academia.webp" class="main-logo" alt="Logo Academia Cassiense de Letras">
+            </a>
+            <div class="header-text">
+                <h1 class="logo">Primavera Literária</h1>
+                <p class="subtitle">Um projeto da Academia <br class="mobile-break">Cassiense de Letras <br class="mobile-break">Paulo Tavares da Gama</p>
+                <p class="location">Cássia - MG</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="container">
+            <ul class="tabs">
+                <li><button class="tab-btn" data-tab="tab-sobre"><i class="fa-solid fa-book-open"></i> O Projeto</button></li>
+                <li><button class="tab-btn active" data-tab="tab-poemas"><i class="fa-solid fa-headphones"></i> Ouvir Poemas</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container layout-wrapper">
+            
+            <!-- MENU LATERAL (SIDEBAR) -->
+            <aside class="sidebar" id="main-sidebar">
+                <div class="sidebar-header mobile-only">
+                    <h3>Índice</h3>
+                    <button class="close-sidebar-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="sidebar-section">
+                    <a href="#" class="sidebar-link" onclick="document.querySelector('[data-tab=\'tab-sobre\']').click(); if(window.innerWidth <= 900) toggleSidebar(); return false;">
+                        <i class="fa-solid fa-book-open"></i> O Projeto
+                    </a>
+                </div>
+                <div class="sidebar-section">
+                    <a href="#" class="sidebar-link" onclick="document.querySelector('[data-tab=\'tab-poemas\']').click(); if(window.innerWidth <= 900) toggleSidebar(); return false;">
+                        <i class="fa-solid fa-headphones"></i> Poemas
+                    </a>
+                    <ul class="sidebar-sublist" id="sidebar-poems-list">
+                        <!-- Títulos dos poemas serão gerados via JS -->
+                    </ul>
+                </div>
+            </aside>
+            <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+            <div class="content-area">
+                
+                <!-- ABA: O PROJETO -->
+                <section id="tab-sobre" class="tab-content">
+                <div class="card fade-in spring-card">
+                    <h2><i class="fa-solid fa-seedling icon-spring"></i>Primavera Literária</h2>
+                    <p>Primavera Literária é uma iniciativa da Academia Cassiense de Letras Paulo Tavares da Gama criada para aproximar a literatura das pessoas e fazer a poesia circular pela cidade de uma forma simples, acessível e conectada ao ambiente digital.</p>
+                    <p>A proposta reúne acadêmicos que escolheram um poema e um poeta de sua preferência para realizar uma leitura ou declamação em áudio. Esses conteúdos são disponibilizados por meio de QR Codes distribuídos em escolas, empresas, bancos, lojas, associações parceiras, espaços públicos e outros locais de circulação.</p>
+                    <p>Ao apontar a câmera do celular para o QR Code, o público poderá ouvir poesia na voz dos acadêmicos, transformando momentos cotidianos em oportunidades de encontro com a literatura.</p>
+                    <p>A iniciativa também tem como propósito fazer a poesia circular pela cidade e chegar a lugares  que normalmente não são considerados espaços literários, levando os poemas para além de bibliotecas, escolas, livrarias e eventos culturais. Assim, a literatura passa a fazer parte do cotidiano, surpreendendo as pessoas em diferentes ambientes e momentos.</p>
+                    <p>Um dos principais objetivos do projeto é democratizar o acesso à poesia, valorizar diferentes poetas e estilos literários e aproximar a Academia da comunidade.</p>
+                    <p>Nas escolas, o Primavera Literária ganha uma dimensão especial, podendo ser utilizada nas aulas de Literatura como recurso para despertar o interesse dos estudantes pela poesia, apresentar diferentes autores e estimular a leitura e a expressão literária.</p>
+                    <p>O Projeto Primavera Literária nasce como uma proposta de participação, integração e inovação, unindo literatura, tecnologia e comunidade.</p>
+                    <p class="highlight-text">Uma cidade. Muitas vozes. Muitos poemas. 🌸📖</p>
+                    <p class="italic-text">Que tal uma pausa para ouvir um poema?</p>
+                    <div class="center-button">
+                        <button class="btn-primary" onclick="goToPoemas()">
+                            <i class="fa-solid fa-headphones"></i> Quero Ouvir Poemas
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA: POEMAS -->
+            <section id="tab-poemas" class="tab-content active">
+                <div class="filters fade-in">
+                    <div class="filter-group filter-search">
+                        <label for="filter-text"><i class="fa-solid fa-magnifying-glass"></i> Buscar:</label>
+                        <input type="text" id="filter-text" placeholder="Nome, Autor ou Narrador...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-autor"><i class="fa-solid fa-pen-nib"></i> Autor (Artista):</label>
+                        <select id="filter-autor">
+                            <option value="all">Todos os Autores</option>
+                            <!-- Options serão geradas via JS -->
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filter-narrador"><i class="fa-solid fa-microphone"></i> Narrador:</label>
+                        <select id="filter-narrador">
+                            <option value="all">Todos os Narradores</option>
+                            <!-- Options serão geradas via JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="poems-grid" id="poems-container">
+                    <!-- Cards de Poemas serão gerados aqui via JS -->
+                </div>
+                
+                <div id="no-results" class="no-results hidden">
+                    <i class="fa-regular fa-face-frown-open"></i>
+                    <p>Nenhum poema encontrado com esses filtros.</p>
+                    <button class="btn-clear" onclick="clearFilters()">Limpar Filtros</button>
+                </div>
+            </section>
+
+            </div> <!-- Fim .content-area -->
+        </div> <!-- Fim .layout-wrapper -->
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Academia Cassiense de Letras</h3>
+                    <p>“Fomentar a literatura é fazer a palavra circular, despertar leitores e abrir caminhos para novas histórias.”</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/academiacassienssedeletras/" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="mailto:contato@academiacassiensedeletras.com.br" target="_blank" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3 class="footer-title">Realização</h3>
+                    <div class="apoio-logos realization-logo">
+                        <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" class="logo-link-hover">
+                            <img src="assets/images/logo-academia.webp" alt="Academia de Letras" class="logo-transparent">
+                        </a>
+                    </div>
+
+                    <h3 class="footer-title">Apoio Cultural</h3>
+                    <div class="apoio-logos">
+                        <a href="https://www.instagram.com/aciccassia/?hl=es" target="_blank" class="logo-link-hover">
+                            <img src="assets/images/logo-acic.webp" alt="ACIC">
+                        </a>
+                        <a href="https://wa.me/553597680605" target="_blank" class="logo-link-hover">
+                            <img src="assets/images/logo-dcom.webp" alt="DCOM">
+                        </a>
+                        <a href="https://www.youtube.com/@DTTVAOVIVO" target="_blank" class="logo-link-hover">
+                            <img src="assets/images/logo-dttv.webp" alt="DTTV Cássia">
+                        </a>
+                    </div>
+
+                    <ul class="colab-list mt-20">
+                        <li><strong>Curadora:</strong> Andrea Salerno</li>
+                        <li><strong>Produção de Áudio:</strong> Acadêmicos da ACL</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Academia de Letras de Cássia/MG - Primavera Literária. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar modo escuro">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <i class="fa-solid fa-check-circle"></i> <span id="toast-message">Link copiado!</span>
+    </div>
+
+    <!-- Desktop Modal Overlay -->
+    <div id="desktop-poem-modal" class="modal-overlay hidden" onclick="closeDesktopModal(event)">
+        <div class="modal-nav prev-poem" id="modal-nav-prev" onclick="event.stopPropagation(); navigateModal(-1)" title="Poema Anterior">
+            <i class="fa-solid fa-chevron-left"></i>
+            <div class="nav-title" id="prev-poem-title">Anterior</div>
+        </div>
+        <div class="modal-nav next-poem" id="modal-nav-next" onclick="event.stopPropagation(); navigateModal(1)" title="Próximo Poema">
+            <div class="nav-title" id="next-poem-title">Próximo</div>
+            <i class="fa-solid fa-chevron-right"></i>
+        </div>
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close-btn" onclick="closeDesktopModal()" aria-label="Fechar modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-body">
+                <div class="modal-col-left" id="modal-col-left">
+                    <!-- Conteúdo injetado via JS -->
+                </div>
+                <div class="modal-col-right" id="modal-col-right">
+                    <!-- Conteúdo injetado via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
