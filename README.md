@@ -88,4 +88,4 @@ Para consultar a lista completa de todas as mudanças feitas em cada versão, be
 ## 🏛️ Realização e Apoio
 
 - **Realização**: Academia Cassiense de Letras *Paulo Tavares da Gama* — Cássia - MG
-- **Gestão Técnica e Desenvolvimento**: Academia Cassiense de Letras
+- **Gestão Técnica e Desenvolvimento**: Otávio Salerno
