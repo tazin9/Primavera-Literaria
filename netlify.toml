@@ -1,0 +1,15 @@
+# Configuração do Netlify para economia de créditos e controle de branches
+
+[build]
+  publish = "."
+
+# Contexto de Produção Oficial:
+# Disparado exclusivamente quando há alterações na branch 'main'.
+[context.production]
+  publish = "."
+
+# Contexto da Branch 'beta':
+# O comando ignore = "exit 0" instrui o Netlify a cancelar o build logo na fase inicial,
+# impedindo o consumo de minutos/créditos de build no plano gratuito.
+[context.beta]
+  ignore = "exit 0"
