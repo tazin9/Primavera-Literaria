@@ -1,0 +1,10 @@
+# Netlify deploy exclusions
+producao/
+backups/
+scratch/
+.agents/
+.git/
+*.py
+*.bak
+modificacoes.txt
+implementation_plan.md
