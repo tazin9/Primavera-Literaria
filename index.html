@@ -197,15 +197,15 @@
                         <div class="footer-apoio">
                             <h3 class="footer-title footer-apoio-title">Apoio Cultural</h3>
                             <div class="apoio-logos">
-                                <a href="https://www.instagram.com/aciccassia/?hl=es" target="_blank" class="logo-link-hover">
+                                <button type="button" class="logo-link-hover supporter-btn" onclick="openSupporterModal('acic')" title="Ver contato da ACIC" aria-label="Contato ACIC">
                                     <img src="assets/images/logo-acic.webp" alt="ACIC">
-                                </a>
-                                <button type="button" class="logo-link-hover supporter-btn" id="dcom-supporter-btn" onclick="openDcomModal(event)" title="Ver contato da DCOM" aria-label="Contato DCOM">
+                                </button>
+                                <button type="button" class="logo-link-hover supporter-btn" onclick="openSupporterModal('dcom')" title="Ver contato da DCOM" aria-label="Contato DCOM">
                                     <img src="assets/images/logo-dcom.webp" alt="DCOM">
                                 </button>
-                                <a href="https://www.youtube.com/@DTTVAOVIVO" target="_blank" class="logo-link-hover">
+                                <button type="button" class="logo-link-hover supporter-btn" onclick="openSupporterModal('dttv')" title="Ver contato da DTTV Cássia" aria-label="Contato DTTV Cássia">
                                     <img src="assets/images/logo-dttv.webp" alt="DTTV Cássia">
-                                </a>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -225,35 +225,35 @@
         </div>
     </footer>
 
-    <!-- Modal de Contato DCOM (Apoio Cultural) -->
-    <div id="dcom-contact-modal" class="dcom-modal-overlay hidden" onclick="closeDcomModal(event)">
-        <div class="dcom-modal-card" onclick="event.stopPropagation()">
-            <div class="dcom-modal-header">
-                <div class="dcom-header-info">
-                    <img src="assets/images/logo-dcom.webp" alt="DCOM" class="dcom-header-logo">
+    <!-- Modal Universal de Apoio Cultural (ACIC, DCOM, DTTV) -->
+    <div id="supporter-contact-modal" class="supporter-modal-overlay hidden" onclick="closeSupporterModal(event)">
+        <div class="supporter-modal-card" onclick="event.stopPropagation()">
+            <div class="supporter-modal-header">
+                <div class="supporter-header-info">
+                    <img id="supporter-logo" src="" alt="Apoiador" class="supporter-header-logo">
                     <div>
-                        <h4 class="dcom-header-title">DCOM Informática</h4>
-                        <span class="dcom-header-badge">Apoio Cultural</span>
+                        <h4 id="supporter-title" class="supporter-header-title">Apoiador</h4>
+                        <span id="supporter-subtitle" class="supporter-header-badge">Apoio Cultural</span>
                     </div>
                 </div>
-                <button type="button" class="dcom-modal-close" onclick="closeDcomModal(event)" aria-label="Fechar janela">
+                <button type="button" class="supporter-modal-close" onclick="closeSupporterModal(event)" aria-label="Fechar janela">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="dcom-modal-body">
-                <p class="dcom-modal-desc">Entre em contato ou copie o telefone para falar com a equipe:</p>
-                <div class="dcom-phone-box">
-                    <i class="fa-solid fa-phone"></i>
-                    <span id="dcom-phone-display">(35) 9768-0605</span>
+            <div class="supporter-modal-body">
+                <p id="supporter-desc" class="supporter-modal-desc"></p>
+                <div class="supporter-contact-box">
+                    <i id="supporter-contact-icon" class="fa-solid fa-phone"></i>
+                    <span id="supporter-contact-display"></span>
                 </div>
-                <div class="dcom-modal-actions">
-                    <button type="button" class="dcom-action-btn dcom-copy-btn" id="dcom-copy-btn" onclick="copyDcomPhone()">
+                <div class="supporter-modal-actions">
+                    <button type="button" class="supporter-action-btn supporter-copy-btn" id="supporter-copy-btn" onclick="copySupporterContact()">
                         <i class="fa-regular fa-copy"></i>
-                        <span id="dcom-copy-label">Copiar Número</span>
+                        <span id="supporter-copy-label">Copiar</span>
                     </button>
-                    <a href="https://wa.me/553597680605" target="_blank" rel="noopener noreferrer" class="dcom-action-btn dcom-whatsapp-btn" onclick="closeDcomModal()">
-                        <i class="fa-brands fa-whatsapp"></i>
-                        <span>Conversar no WhatsApp</span>
+                    <a id="supporter-action-link" href="#" target="_blank" rel="noopener noreferrer" class="supporter-action-btn" onclick="closeSupporterModal()">
+                        <i id="supporter-action-icon" class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span id="supporter-action-label">Acessar</span>
                     </a>
                 </div>
             </div>

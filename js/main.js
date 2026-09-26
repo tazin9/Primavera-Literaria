@@ -1318,23 +1318,109 @@ window.openBioInModal = function(poemId) {
 };
 
 // ==========================================
-// DCOM Supporter Contact Modal (Opção A)
+// Universal Supporter Contact Modal (ACIC, DCOM, DTTV)
 // ==========================================
-window.openDcomModal = function (e) {
+const supportersData = {
+    acic: {
+        title: "ACIC Cássia",
+        subtitle: "Associação Comercial e Industrial",
+        logo: "assets/images/logo-acic.webp",
+        desc: "Acompanhe as novidades e eventos da Associação Comercial e Industrial de Cássia:",
+        contactIcon: "fa-brands fa-instagram",
+        contactDisplay: "@aciccassia",
+        copyValue: "@aciccassia",
+        copyLabel: "Copiar @perfil",
+        copyToast: "Perfil da ACIC copiado: @aciccassia",
+        actionBtnClass: "btn-instagram",
+        actionIcon: "fa-brands fa-instagram",
+        actionLabel: "Abrir Instagram",
+        actionUrl: "https://www.instagram.com/aciccassia/?hl=es"
+    },
+    dcom: {
+        title: "DCOM Informática",
+        subtitle: "Tecnologia & Comunicação",
+        logo: "assets/images/logo-dcom.webp",
+        desc: "Entre em contato ou copie o telefone para falar com a equipe:",
+        contactIcon: "fa-solid fa-phone",
+        contactDisplay: "(35) 9768-0605",
+        copyValue: "(35) 9768-0605",
+        copyLabel: "Copiar Número",
+        copyToast: "Telefone da DCOM copiado: (35) 9768-0605",
+        actionBtnClass: "btn-whatsapp",
+        actionIcon: "fa-brands fa-whatsapp",
+        actionLabel: "Conversar no WhatsApp",
+        actionUrl: "https://wa.me/553597680605"
+    },
+    dttv: {
+        title: "DTTV Cássia",
+        subtitle: "Canal & Transmissão ao Vivo",
+        logo: "assets/images/logo-dttv.webp",
+        desc: "Assista às transmissões e conteúdos culturais de Cássia e região:",
+        contactIcon: "fa-brands fa-youtube",
+        contactDisplay: "@DTTVAOVIVO",
+        copyValue: "@DTTVAOVIVO",
+        copyLabel: "Copiar @canal",
+        copyToast: "Canal da DTTV copiado: @DTTVAOVIVO",
+        actionBtnClass: "btn-youtube",
+        actionIcon: "fa-brands fa-youtube",
+        actionLabel: "Assistir no YouTube",
+        actionUrl: "https://www.youtube.com/@DTTVAOVIVO"
+    }
+};
+
+let currentSupporterKey = null;
+
+window.openSupporterModal = function (key, e) {
     if (e) {
         e.preventDefault();
         e.stopPropagation();
     }
-    const modal = document.getElementById('dcom-contact-modal');
+    const data = supportersData[key];
+    if (!data) return;
+
+    currentSupporterKey = key;
+    const modal = document.getElementById('supporter-contact-modal');
     if (!modal) return;
+
+    // Preenche dados
+    const logoEl = document.getElementById('supporter-logo');
+    const titleEl = document.getElementById('supporter-title');
+    const subEl = document.getElementById('supporter-subtitle');
+    const descEl = document.getElementById('supporter-desc');
+    const iconEl = document.getElementById('supporter-contact-icon');
+    const dispEl = document.getElementById('supporter-contact-display');
+    const copyLabel = document.getElementById('supporter-copy-label');
+    const actionLink = document.getElementById('supporter-action-link');
+    const actionIcon = document.getElementById('supporter-action-icon');
+    const actionLabel = document.getElementById('supporter-action-label');
+
+    if (logoEl) { logoEl.src = data.logo; logoEl.alt = data.title; }
+    if (titleEl) titleEl.textContent = data.title;
+    if (subEl) subEl.textContent = data.subtitle;
+    if (descEl) descEl.textContent = data.desc;
+    if (iconEl) iconEl.className = data.contactIcon;
+    if (dispEl) dispEl.textContent = data.contactDisplay;
+    if (copyLabel) copyLabel.textContent = data.copyLabel;
+
+    if (actionLink) {
+        actionLink.href = data.actionUrl;
+        actionLink.className = `supporter-action-btn ${data.actionBtnClass}`;
+    }
+    if (actionIcon) actionIcon.className = data.actionIcon;
+    if (actionLabel) actionLabel.textContent = data.actionLabel;
+
+    // Reset botão de cópia
+    const copyBtn = document.getElementById('supporter-copy-btn');
+    if (copyBtn) copyBtn.classList.remove('copied');
+
     modal.classList.remove('hidden');
     void modal.offsetWidth; // Força reflow para transição suave
     modal.classList.add('show');
 };
 
-window.closeDcomModal = function (e) {
+window.closeSupporterModal = function (e) {
     if (e) e.stopPropagation();
-    const modal = document.getElementById('dcom-contact-modal');
+    const modal = document.getElementById('supporter-contact-modal');
     if (!modal) return;
     modal.classList.remove('show');
     setTimeout(() => {
@@ -1342,32 +1428,37 @@ window.closeDcomModal = function (e) {
     }, 250);
 };
 
-window.copyDcomPhone = function () {
-    const phone = "(35) 9768-0605";
+window.copySupporterContact = function () {
+    if (!currentSupporterKey || !supportersData[currentSupporterKey]) return;
+    const data = supportersData[currentSupporterKey];
+    const val = data.copyValue;
+
     const onCopied = () => {
-        const copyLabel = document.getElementById('dcom-copy-label');
-        const copyBtn = document.getElementById('dcom-copy-btn');
-        if (copyLabel) copyLabel.textContent = "Número copiado!";
+        const copyLabel = document.getElementById('supporter-copy-label');
+        const copyBtn = document.getElementById('supporter-copy-btn');
+        if (copyLabel) copyLabel.textContent = "Copiado com sucesso!";
         if (copyBtn) copyBtn.classList.add('copied');
         if (typeof showToast === 'function') {
-            showToast("Telefone da DCOM copiado: (35) 9768-0605");
+            showToast(data.copyToast);
         }
         setTimeout(() => {
-            if (copyLabel) copyLabel.textContent = "Copiar Número";
+            if (copyLabel) {
+                copyLabel.textContent = data.copyLabel;
+            }
             if (copyBtn) copyBtn.classList.remove('copied');
         }, 2800);
     };
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(phone).then(onCopied).catch(() => {
-            fallbackCopyPhone(phone, onCopied);
+        navigator.clipboard.writeText(val).then(onCopied).catch(() => {
+            fallbackCopySupporter(val, onCopied);
         });
     } else {
-        fallbackCopyPhone(phone, onCopied);
+        fallbackCopySupporter(val, onCopied);
     }
 };
 
-function fallbackCopyPhone(text, callback) {
+function fallbackCopySupporter(text, callback) {
     const textarea = document.createElement('textarea');
     textarea.value = text;
     textarea.style.position = 'fixed';
@@ -1379,7 +1470,7 @@ function fallbackCopyPhone(text, callback) {
         if (callback) callback();
     } catch (err) {
         if (typeof showToast === 'function') {
-            showToast("Telefone da DCOM: " + text);
+            showToast("Copiado: " + text);
         }
     }
     document.body.removeChild(textarea);
@@ -1388,9 +1479,9 @@ function fallbackCopyPhone(text, callback) {
 // Fechamento de modais com tecla ESC
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-        const dcomModal = document.getElementById('dcom-contact-modal');
-        if (dcomModal && dcomModal.classList.contains('show')) {
-            closeDcomModal();
+        const supModal = document.getElementById('supporter-contact-modal');
+        if (supModal && supModal.classList.contains('show')) {
+            closeSupporterModal();
             return;
         }
         const desktopModal = document.getElementById('desktop-poem-modal');
