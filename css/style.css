@@ -1,4 +1,38 @@
 /* ==========================================================================
+   CSS Properties for Seamless Theme Transitions
+   ========================================================================== */
+@property --bg-color {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #dfd4b7;
+}
+@property --card-bg {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #fdfaf5;
+}
+@property --primary-color {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #432e18;
+}
+@property --text-main {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #332720;
+}
+@property --text-muted {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #5e4c3d;
+}
+@property --border-color {
+    syntax: '<color>';
+    inherits: true;
+    initial-value: #cbbba1;
+}
+
+/* ==========================================================================
    CSS Variables
    ========================================================================== */
 :root {
@@ -7,11 +41,14 @@
     --secondary-color: #a37a43; /* Dourado escuro dos olhos da coruja e borda */
     --bg-color: #dfd4b7; /* Fundo bege do logo */
     --card-bg: #fdfaf5; /* Branco quebrado (off-white) para os cards destacarem */
+    --surface-color: #fdfaf5;
     --text-main: #332720; /* Texto quase preto, puxando para marrom */
+    --text-color: #332720;
     --text-muted: #5e4c3d;
     --border-color: #cbbba1;
     --footer-bg: #432e18;
     --footer-text: #dfd4b7;
+    --header-bg: rgba(223, 212, 183, 0.95);
     
     /* Spring Theme Accents */
     --spring-accent: #6b8a61; /* Verde folha/sálvia suave */
@@ -27,7 +64,7 @@
     
     /* Transitions */
     --transition-fast: 0.2s ease;
-    --transition-normal: 0.3s ease;
+    --transition-normal: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-theme="dark"] {
@@ -35,13 +72,15 @@
     --secondary-color: #cbbba1;
     --bg-color: #1a1614;
     --card-bg: #26211e;
+    --surface-color: #26211e;
     --text-main: #fdfaf5; /* Corpo do texto fica branco */
-    --text-muted: #a89f8c;
-    --border-color: #38302c;
+    --text-color: #fdfaf5;
+    --text-muted: #cbbba1;
+    --border-color: #3d3530;
     --footer-bg: #110e0c;
     --footer-text: #a89f8c;
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-    --header-bg: rgba(17, 14, 12, 0.95);
+    --header-bg: rgba(26, 22, 20, 0.95);
 }
 
 [data-theme="dark"] .btn-primary {
@@ -58,14 +97,75 @@
     box-sizing: border-box;
 }
 
+html {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}
+
 body {
     font-family: var(--font-sans);
     background-color: var(--bg-color);
     color: var(--text-main);
-    line-height: 1.6;
+    font-size: 1.1rem;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    transition: background-color var(--transition-normal), color var(--transition-normal);
 }
+
+body,
+.header,
+.header-text,
+.subtitle,
+.logo,
+.navigation,
+.tab-btn,
+.card,
+.card p,
+.poem-card,
+.poem-title,
+.person-name,
+.person-role,
+.sidebar,
+.sidebar-link,
+.sidebar-sublist li a,
+.footer,
+.custom-audio-player,
+.card-narrator-box,
+.card-narrator-name,
+.card-narrator-subtitle,
+.card-tab-btn,
+.poem-stanza,
+.card-bio-tab-text,
+.modal-content,
+.modal-col-left,
+.modal-col-right,
+.filter-group label,
+.filter-group select,
+.filter-group input[type="text"] {
+    transition: background-color var(--transition-normal), color var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+/* ==========================================================================
+   Custom Scrollbars
+   ========================================================================== */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--primary-color);
+}
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
 
 /* ==========================================================================
    Top Banner
@@ -151,6 +251,7 @@ button {
     gap: 30px;
     flex-wrap: nowrap;
     text-align: left;
+    position: relative;
 }
 
 .main-logo {
@@ -284,9 +385,9 @@ button {
     .filters {
         flex-direction: column;
     }
-    .filters .filter-group:nth-child(1) { order: 3; } /* Buscar fica por último */
-    .filters .filter-group:nth-child(2) { order: 1; } /* Autor primeiro */
-    .filters .filter-group:nth-child(3) { order: 2; } /* Narrador em segundo */
+    .filters div.filter-group:nth-of-type(1) { order: 3; } /* Buscar fica por último */
+    .filters div.filter-group:nth-of-type(2) { order: 1; } /* Autor primeiro */
+    .filters div.filter-group:nth-of-type(3) { order: 2; } /* Narrador em segundo */
 }
 
 .filter-group {
@@ -320,9 +421,22 @@ button {
     background-size: 12px auto;
 }
 
-.filter-group select:focus {
+.filter-group input[type="text"] {
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.filter-group select:focus,
+.filter-group input[type="text"]:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
+    box-shadow: 0 0 0 3px rgba(67, 46, 24, 0.1);
 }
 
 /* ==========================================================================
@@ -367,6 +481,10 @@ button {
     transition: transform 0.3s ease;
 }
 
+.poem-card.expanded .academic-info-card {
+    display: block !important;
+}
+
 .poem-card.expanded .expand-icon {
     transform: rotate(180deg);
 }
@@ -379,15 +497,15 @@ button {
 }
 
 .poem-card.expanded .poem-body {
-    max-height: 2000px;
+    max-height: 5000px;
     opacity: 1;
     margin-top: 10px;
-    padding-top: 20px;
+    padding-top: 10px;
     border-top: 1px dashed var(--border-color);
 }
 
 .poem-title {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     margin-bottom: 20px;
     text-align: center;
 }
@@ -406,25 +524,37 @@ button {
 }
 
 .person-avatar {
-    width: 60px;
-    height: 60px;
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--border-color);
 }
 
 .person-role {
-    font-size: 0.75rem;
+    font-size: 0.92rem;
     text-transform: uppercase;
     color: var(--text-muted);
     letter-spacing: 0.5px;
 }
 
 .person-name {
-    font-size: 0.9rem;
-    font-weight: 500;
+    font-size: 1.15rem;
+    font-weight: 600;
     text-align: center;
 }
+
+.clickable-author {
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.clickable-author:hover {
+    transform: scale(1.05);
+    opacity: 0.8;
+}
+
+
 
 .voice-modulation {
     display: flex;
@@ -466,14 +596,7 @@ button {
     outline: none;
 }
 
-.poem-text {
-    font-style: italic;
-    color: var(--text-main);
-    text-align: left;
-    max-width: fit-content;
-    margin: 0 auto 20px auto;
-    line-height: 1.8;
-}
+
 
 .interaction-bar {
     display: flex;
@@ -508,14 +631,7 @@ button {
     100% { transform: scale(1); }
 }
 
-.comments-section {
-    margin-top: 20px;
-    font-size: 0.95rem;
-}
 
-.comments-section.hidden {
-    display: none;
-}
 
 
 .no-results {
@@ -605,24 +721,52 @@ button {
 
 .social-links {
     display: flex;
-    gap: 15px;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 15px;
 }
 
 .social-links a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
-    background-color: rgba(255,255,255,0.1);
-    border-radius: 50%;
-    color: white;
-    transition: var(--transition-fast);
+    gap: 10px;
+    padding: 10px 18px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: all var(--transition-fast);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-.social-links a:hover {
-    background-color: var(--primary-color);
+.social-links a i {
+    font-size: 1.35rem;
+    transition: transform var(--transition-fast);
+}
+
+.social-links a:hover i {
+    transform: scale(1.1);
+}
+
+.social-links a.instagram:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    border-color: transparent;
+    color: #ffffff;
     transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(220, 39, 67, 0.4);
+}
+
+.social-links a.facebook:hover {
+    background-color: #1877f2;
+    border-color: transparent;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(24, 119, 242, 0.4);
 }
 
 .apoio-logos {
@@ -667,6 +811,40 @@ button {
     font-size: 0.9rem;
 }
 
+.footer-partners-row {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+    .footer-realizacao {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-realizacao .footer-title {
+        text-align: center;
+        width: 100%;
+    }
+
+    .footer-realizacao .realization-logo {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-bottom: 25px;
+    }
+
+    .footer-realizacao .logo-transparent {
+        margin: 0 auto;
+        display: block;
+    }
+}
+
 /* ==========================================================================
    Theme Toggle
    ========================================================================== */
@@ -690,6 +868,21 @@ button {
 
 .theme-toggle:hover {
     transform: scale(1.1);
+}
+
+@media (max-width: 900px) {
+    .theme-toggle {
+        position: absolute;
+        bottom: auto;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        margin-left: 0;
+        width: 40px;
+        height: 40px;
+        box-shadow: none;
+        font-size: 1.1rem;
+    }
 }
 
 /* ==========================================================================
@@ -749,7 +942,8 @@ button {
 }
 
 .audio-control-btn.active {
-    color: var(--primary-color);
+    color: white;
+    background: var(--primary-color);
 }
 
 .play-pause-btn:hover {
@@ -790,6 +984,60 @@ button {
     text-align: right;
 }
 
+/* Speed Menu */
+.speed-control-wrapper {
+    position: relative;
+    display: inline-block;
+}
+.speed-menu {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    top: auto;
+    right: 0;
+    left: auto;
+    transform: none;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-fast);
+}
+.speed-menu.show {
+    opacity: 1;
+    visibility: visible;
+    bottom: calc(100% + 15px);
+}
+.speed-menu button {
+    background: none;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background var(--transition-fast);
+    text-align: center;
+    width: auto;
+    min-width: 40px;
+}
+.speed-menu button:hover {
+    background: var(--border-color);
+}
+.speed-menu button.active {
+    background: var(--primary-color);
+    color: var(--card-bg);
+}
+
+
+
 /* ==========================================================================
    Toast Notification
    ========================================================================== */
@@ -819,6 +1067,211 @@ button {
 
 .toast.hidden {
     display: none;
+}
+
+/* ==========================================================================
+   DCOM Supporter Contact Modal (Opção A)
+   ========================================================================== */
+.supporter-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.supporter-btn:hover {
+    transform: scale(1.05);
+}
+
+.dcom-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.dcom-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dcom-modal-overlay.hidden {
+    display: none;
+}
+
+.dcom-modal-card {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    width: 90%;
+    max-width: 380px;
+    padding: 24px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    transform: scale(0.92);
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.dcom-modal-overlay.show .dcom-modal-card {
+    transform: scale(1);
+}
+
+.dcom-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.dcom-header-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dcom-header-logo {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    background-color: white;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.dcom-header-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-family: var(--font-serif);
+    color: var(--primary-color);
+}
+
+.dcom-header-badge {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.dcom-modal-close {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.dcom-modal-close:hover {
+    color: var(--primary-color);
+    background: var(--border-color);
+}
+
+.dcom-modal-desc {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0 0 14px 0;
+    line-height: 1.45;
+}
+
+.dcom-phone-box {
+    background: var(--bg-color);
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: 0.5px;
+}
+
+.dcom-phone-box i {
+    font-size: 1.1rem;
+    opacity: 0.85;
+}
+
+.dcom-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dcom-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    font-family: var(--font-sans);
+}
+
+.dcom-copy-btn {
+    background: var(--surface-color);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.dcom-copy-btn:hover {
+    background: var(--border-color);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.dcom-copy-btn.copied {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-color: #81c784;
+}
+
+[data-theme="dark"] .dcom-copy-btn.copied {
+    background: #1b5e20;
+    color: #a5d6a7;
+    border-color: #388e3c;
+}
+
+.dcom-whatsapp-btn {
+    background: #25D366;
+    color: #ffffff !important;
+    border: none;
+}
+
+.dcom-whatsapp-btn:hover {
+    background: #20bd5a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
 }
 
 /* ==========================================================================
@@ -897,7 +1350,7 @@ button {
     }
     
     .footer {
-        padding: 40px 0 20px;
+        padding: 40px 0 80px; /* Espaço extra para o botão 'Próximo Poema' */
     }
     
     .footer-grid {
@@ -977,6 +1430,7 @@ button {
     color: var(--text-main);
     text-decoration: none;
     font-weight: 500;
+    font-size: 1.05rem;
     border-radius: 8px;
     transition: var(--transition-fast);
 }
@@ -1003,10 +1457,10 @@ button {
 
 .sidebar-sublist li a {
     display: block;
-    padding: 8px 15px;
+    padding: 9px 15px;
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.95rem;
+    font-size: 1.02rem;
     border-radius: 6px;
     transition: var(--transition-fast);
 }
@@ -1166,46 +1620,7 @@ button {
     transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
-.modal-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 15px 20px;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    cursor: pointer;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    transition: all 0.3s ease;
-    z-index: 10000;
-    color: var(--text-color);
-}
 
-.modal-nav:hover {
-    background: var(--primary-color);
-    color: var(--bg-color);
-    transform: translateY(-50%) scale(1.05);
-}
-
-.modal-nav.prev-poem { left: 20px; }
-.modal-nav.next-poem { right: 20px; }
-
-.modal-nav .nav-title {
-    max-width: 150px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 0.95rem;
-    font-weight: bold;
-}
-
-.modal-nav.hidden-nav {
-    opacity: 0;
-    pointer-events: none;
-}
 
 .modal-overlay.show {
     opacity: 1;
@@ -1233,27 +1648,29 @@ button {
 
 .modal-close-btn {
     position: absolute;
-    top: 20px;
-    right: 20px;
+    top: 22px;
+    right: 32px;
     background: var(--surface-color);
-    border: none;
-    width: 40px;
-    height: 40px;
+    border: 1px solid var(--border-color);
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: var(--text-color);
     cursor: pointer;
-    z-index: 10;
+    z-index: 100;
     display: flex;
     justify-content: center;
     align-items: center;
-    transition: background 0.2s, color 0.2s;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
 }
 
 .modal-close-btn:hover {
     background: var(--primary-color);
     color: var(--bg-color);
+    border-color: var(--primary-color);
+    transform: scale(1.05);
 }
 
 .modal-body {
@@ -1274,56 +1691,121 @@ button {
 
 .modal-col-right {
     width: 60%;
-    padding: 40px;
+    padding: 0 40px 40px 40px;
     overflow-y: auto;
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font-size: 1.18rem;
+    line-height: 1.75;
     display: flex;
     flex-direction: column;
 }
 
-.modal-col-right .poem-text {
-    margin: auto 0; /* Centraliza verticalmente se houver espaço */
-    text-align: justify;
+.modal-col-right .poem-text,
+.modal-col-right .poem-modal-text {
+    margin: 0;
+    text-align: left;
+    max-width: 100%;
 }
 
-/* Modal specific tweaks */
-.modal-col-left .poem-title {
-    font-size: 2rem;
+.modal-col-right .poem-stanza {
+    font-size: 1.28rem;
+    line-height: 1.65;
+    margin-bottom: 18px;
+}
+
+.modal-col-right p {
+    font-size: 1.15rem;
+    line-height: 1.75;
+}
+
+/* Modal specific author & narrator profile */
+.modal-author-profile {
+    text-align: center;
     margin-bottom: 20px;
 }
 
-.modal-col-left .poem-people {
+.author-large-img {
+    width: 165px;
+    height: 165px;
+    border-radius: 14px;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.author-large-img:hover {
+    transform: scale(1.03);
+}
+
+.author-large-name {
+    font-family: var(--font-serif);
+    font-size: 1.85rem;
+    margin-bottom: 5px;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+    cursor: pointer;
+}
+
+.modal-narrator-info {
     display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-.modal-col-left .person {
-    flex-direction: row;
     align-items: center;
-    gap: 15px;
+    justify-content: flex-start;
+    gap: 14px;
+    margin-bottom: 25px;
+    background: rgba(0, 0, 0, 0.03);
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
 }
 
-.modal-col-left .person-avatar {
-    width: 60px;
-    height: 60px;
-    margin-bottom: 0;
+[data-theme="dark"] .modal-narrator-info {
+    background: rgba(255, 255, 255, 0.05);
 }
 
-.modal-col-left .person-role {
-    font-size: 0.85rem;
-    text-align: left;
+.modal-narrator-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+    flex-shrink: 0;
 }
 
-.modal-col-left .person-name {
-    font-size: 1.1rem;
-    text-align: left;
+.modal-narrator-label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.modal-narrator-name {
+    display: block;
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--text-main);
+    line-height: 1.25;
+    margin-top: 2px;
+}
+
+.modal-academic-info {
+    font-size: 1.02rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 4px;
+    line-height: 1.35;
+}
+
+.modal-narrator-mic {
+    color: var(--text-muted);
+    opacity: 0.5;
+    margin-left: auto;
+    font-size: 1.3rem;
 }
 
 .modal-col-left .poem-audio {
-    margin-top: auto;
     margin-bottom: 20px;
 }
 
@@ -1333,9 +1815,574 @@ button {
     margin-top: 0;
 }
 
-/* Mobile hiding - Modal is Desktop Only */
+/* Mobile hiding - Main Poem Modal is Desktop Only, but Author Modal can be seen on Mobile */
 @media (max-width: 900px) {
-    .modal-overlay {
+    #desktop-poem-modal {
         display: none !important;
     }
 }
+
+/* ==========================================================================
+   Modal Navigation Arrows
+   ========================================================================== */
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #ffffff;
+    font-size: 3rem;
+    cursor: pointer;
+    padding: 10px;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    z-index: 1000;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.modal-nav:hover {
+    opacity: 1;
+    color: var(--spring-accent);
+    transform: translateY(-50%) scale(1.15);
+}
+
+.modal-nav i {
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.6));
+    margin: 0;
+}
+
+.modal-nav.prev-poem {
+    left: 2%;
+}
+
+.modal-nav.next-poem {
+    right: 2%;
+}
+
+.modal-nav .nav-title {
+    font-size: 1.1rem;
+    margin-top: 0;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    background: rgba(0, 0, 0, 0.4);
+    padding: 8px 16px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+    white-space: nowrap;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.hidden-nav {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Desktop Sidebar Toggle
+   ========================================================================== */
+@media (max-width: 900px) {
+    .desktop-only { display: none !important; }
+}
+
+@media (min-width: 901px) {
+    .mobile-only { display: none !important; }
+    
+    .layout-wrapper.sidebar-collapsed {
+        grid-template-columns: 1fr;
+    }
+    
+    .layout-wrapper.sidebar-collapsed #main-sidebar {
+        display: none;
+    }
+    
+    .layout-wrapper.sidebar-collapsed .poems-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ==========================================================================
+   Desktop Modal Tabs
+   ========================================================================== */
+.modal-tabs-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg-color);
+    display: flex;
+    gap: 35px;
+    border-bottom: 2px solid var(--border-color);
+    padding: 24px 70px 14px 0;
+    margin-bottom: 25px;
+}
+
+.modal-tab-btn {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    padding: 6px 4px;
+    transition: var(--transition-fast);
+    position: relative;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    text-transform: uppercase;
+}
+
+.modal-tab-btn:hover {
+    color: var(--primary-color);
+}
+
+.modal-tab-btn.active {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.modal-tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -16px; /* align with the border-bottom of the header */
+    left: 0;
+    width: 100%;
+    height: 3.5px;
+    background-color: var(--primary-color);
+    border-radius: 3px 3px 0 0;
+    box-shadow: 0 0 10px rgba(78, 140, 93, 0.4);
+}
+
+.modal-tab-pane {
+    animation: fadeInTab 0.3s ease;
+}
+
+@keyframes fadeInTab {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.poem-bio-text {
+    text-align: justify;
+    text-justify: inter-word;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text-main);
+    padding-bottom: 20px;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+
+.poem-bio-author {
+    text-align: left;
+    margin-bottom: 18px;
+    color: var(--primary-color);
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    letter-spacing: -0.5px;
+}
+
+.poem-bio-body p {
+    margin-top: 0;
+    margin-bottom: 10px;
+    line-height: 1.65;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.poem-bio-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* Aba POEMA no Modal - Formatação à esquerda e entrelinhas naturais */
+.poem-modal-text {
+    text-align: left;
+    margin: 0;
+    max-width: 100%;
+}
+
+.poem-modal-title {
+    margin-bottom: 22px;
+    text-align: left;
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+    color: var(--primary-color);
+    font-family: var(--font-serif);
+}
+
+.poem-modal-verses {
+    text-align: left;
+}
+
+.poem-stanza {
+    text-align: left;
+    font-style: normal;
+    font-size: 1.32rem;
+    line-height: 1.65;
+    color: var(--text-main);
+    margin: 0 0 18px 0;
+    word-break: break-word;
+}
+
+.poem-stanza:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Mobile Expanded Card Layout (Estilo Modal Embutido)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .poem-card.expanded .poem-header .poem-people {
+        display: none;
+    }
+}
+
+.card-author-profile {
+    text-align: center;
+    margin: 15px 0 20px 0;
+}
+
+.card-author-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 12px;
+}
+
+.card-author-name {
+    font-family: var(--font-serif);
+    font-size: 1.85rem;
+    margin: 0;
+    color: var(--primary-color);
+    letter-spacing: -0.5px;
+}
+
+.card-narrator-box {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 22px;
+    background: rgba(0, 0, 0, 0.03);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .card-narrator-box {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.card-narrator-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.card-narrator-details {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-narrator-label {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.card-narrator-name {
+    font-weight: 600;
+    font-size: 1.18rem;
+    color: var(--text-main);
+}
+
+.card-narrator-subtitle {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 2px;
+    line-height: 1.4;
+}
+
+.card-narrator-icon {
+    color: var(--text-muted);
+    opacity: 0.4;
+    font-size: 1.1rem;
+    margin-left: auto;
+}
+
+/* Linha inferior de navegação do player (Anterior / Próximo) */
+.card-audio-nav-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
+    width: 100%;
+}
+
+.card-audio-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card-bg, #fdfaf5);
+    color: var(--primary-color, #432e18);
+    border: 1.5px solid var(--border-color, #cbbba1);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.card-audio-nav-btn span,
+.card-audio-nav-btn i {
+    color: var(--primary-color, #432e18);
+    transition: color var(--transition-fast);
+}
+
+.card-audio-nav-btn:hover,
+.card-audio-nav-btn:active {
+    background: var(--primary-color, #432e18);
+    border-color: var(--primary-color, #432e18);
+    transform: translateY(-1px);
+}
+
+.card-audio-nav-btn:hover span,
+.card-audio-nav-btn:hover i,
+.card-audio-nav-btn:active span,
+.card-audio-nav-btn:active i {
+    color: #ffffff;
+}
+
+/* Dark mode overrides for card audio nav buttons */
+[data-theme="dark"] .card-audio-nav-btn {
+    background: #38302c;
+    color: #dfd4b7;
+    border-color: #554942;
+}
+
+[data-theme="dark"] .card-audio-nav-btn span,
+[data-theme="dark"] .card-audio-nav-btn i {
+    color: #dfd4b7;
+}
+
+[data-theme="dark"] .card-audio-nav-btn:hover,
+[data-theme="dark"] .card-audio-nav-btn:active {
+    background: #dfd4b7;
+    border-color: #dfd4b7;
+}
+
+[data-theme="dark"] .card-audio-nav-btn:hover span,
+[data-theme="dark"] .card-audio-nav-btn:hover i,
+[data-theme="dark"] .card-audio-nav-btn:active span,
+[data-theme="dark"] .card-audio-nav-btn:active i {
+    color: #1a1614;
+}
+
+/* Abas no Card */
+.card-tabs-header {
+    display: flex;
+    gap: 25px;
+    border-bottom: 1px solid var(--border-color);
+    margin: 22px 0 18px 0;
+    padding-bottom: 4px;
+    justify-content: flex-start;
+}
+
+.card-tab-btn {
+    background: none;
+    border: none;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    padding: 6px 0;
+    cursor: pointer;
+    position: relative;
+    letter-spacing: 1px;
+    transition: color 0.2s ease;
+}
+
+.card-tab-btn:hover,
+.card-tab-btn.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.card-tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+}
+
+.card-tabs-content {
+    margin-bottom: 25px;
+}
+
+.card-tab-poem-title {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+    color: var(--primary-color);
+    text-align: left;
+    letter-spacing: -0.3px;
+}
+
+.card-tab-bio-author {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    margin-bottom: 16px;
+    color: var(--primary-color);
+    text-align: left;
+    letter-spacing: -0.3px;
+}
+
+.card-poem-tab-text,
+.card-tab-poem-verses {
+    text-align: left;
+}
+
+.card-bio-tab-text {
+    text-align: justify;
+    text-justify: inter-word;
+    font-size: 1.18rem;
+    line-height: 1.8;
+}
+
+/* ==========================================================================
+   Refactored Layout & Cleaned Inline Styles
+   ========================================================================== */
+#desktop-sidebar-show {
+    position: absolute;
+    left: 140px;
+    transform: translateX(-50%);
+    padding: 10px 15px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.navigation-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-apoio-title {
+    margin-top: 0;
+}
+
+.developer-info {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #a3a3a3;
+}
+
+.developer-info a {
+    color: #a3a3a3;
+    text-decoration: underline;
+    transition: color var(--transition-fast);
+}
+
+.developer-info a:hover {
+    color: var(--spring-accent);
+}
+
+/* ==========================================================================
+   Active Playing State & Voice Modulation Wave
+   ========================================================================== */
+.poem-card.is-playing {
+    border-left: 4px solid var(--spring-accent);
+    box-shadow: 0 6px 24px rgba(78, 140, 93, 0.22);
+}
+
+.sidebar-poem-item.is-playing {
+    border-left: 3px solid var(--spring-accent);
+    background-color: rgba(78, 140, 93, 0.08);
+}
+
+.sidebar-poem-item.is-playing .sidebar-poem-title {
+    color: var(--spring-accent);
+    font-weight: 600;
+}
+
+.playing-indicator {
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.poem-card.is-playing .playing-indicator,
+.sidebar-poem-item.is-playing .playing-indicator {
+    display: inline-flex;
+}
+
+.playing-indicator .bar {
+    width: 3px;
+    height: 100%;
+    background-color: var(--spring-accent);
+    border-radius: 1px;
+    animation: eqBounce 0.8s ease-in-out infinite alternate;
+}
+
+.playing-indicator .bar:nth-child(1) { animation-delay: 0.1s; }
+.playing-indicator .bar:nth-child(2) { animation-delay: 0.35s; }
+.playing-indicator .bar:nth-child(3) { animation-delay: 0.2s; }
+
+@keyframes eqBounce {
+    0% { height: 3px; }
+    100% { height: 14px; }
+}
+
+/* Staggered Fade-in Animation for Cards */
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.poem-card {
+    animation: cardFadeIn 0.4s ease backwards;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.poem-card:hover {
+    transform: translateY(-3px) scale(1.008);
+}
+
+

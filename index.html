@@ -2,16 +2,27 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Primavera Literária | Academia Cassiense de Letras</title>
 
-    <!-- Metatags Open Graph -->
+    <!-- Metatags Open Graph (WhatsApp, Facebook, LinkedIn, etc.) -->
     <meta property="og:title" content="Primavera Literária | Academia Cassiense de Letras" />
     <meta property="og:description" content="Aproxime-se da literatura e ouça poesias através de nossa iniciativa espalhada pela cidade." />
-    <meta property="og:image" content="https://academia-de-letras-cassia.netlify.app/assets/images/logo-vem-ai-final.jpg" />
-    <meta property="og:url" content="https://academia-de-letras-cassia.netlify.app/" />
+    <meta property="og:url" content="https://www.primaveraliteraria.com.br/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Academia Cassiense de Letras" />
+    <meta property="og:image" itemprop="image" content="https://www.primaveraliteraria.com.br/assets/images/logo-vem-ai-final.jpg" />
+    <meta property="og:image:secure_url" itemprop="image" content="https://www.primaveraliteraria.com.br/assets/images/logo-vem-ai-final.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="Banner Primavera Literária - Academia Cassiense de Letras" />
+    
+    <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Primavera Literária | Academia Cassiense de Letras">
+    <meta name="twitter:description" content="Aproxime-se da literatura e ouça poesias através de nossa iniciativa espalhada pela cidade.">
+    <meta name="twitter:image" content="https://www.primaveraliteraria.com.br/assets/images/logo-vem-ai-final.jpg">
     
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KTRG804HR0"></script>
@@ -37,9 +48,6 @@
 </head>
 <body>
 
-    <!-- Facebook SDK -->
-    <div id="fb-root"></div>
-    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/pt_BR/sdk.js#xfbml=1&version=v18.0"></script>
 
     <div class="top-banner">
         <img src="assets/images/logo-vem-ai-final.webp" alt="Banner Primavera Literária">
@@ -50,6 +58,9 @@
             <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
+            <button id="desktop-sidebar-show" onclick="toggleDesktopSidebar()" class="desktop-only btn-primary" title="Alternar Menu Lateral">
+                <i class="fa-solid fa-bars"></i> Menu
+            </button>
             <a href="#" class="logo-link" onclick="document.querySelector('[data-tab=\'tab-sobre\']').click(); window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
                 <img src="assets/images/logo-academia.webp" class="main-logo" alt="Logo Academia Cassiense de Letras">
             </a>
@@ -58,11 +69,15 @@
                 <p class="subtitle">Um projeto da Academia <br class="mobile-break">Cassiense de Letras <br class="mobile-break">Paulo Tavares da Gama</p>
                 <p class="location">Cássia - MG</p>
             </div>
+            <!-- Theme Toggle in Header -->
+            <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar modo escuro">
+                <i class="fa-solid fa-moon"></i>
+            </button>
         </div>
     </header>
 
     <nav class="navigation">
-        <div class="container">
+        <div class="container navigation-inner">
             <ul class="tabs">
                 <li><button class="tab-btn" data-tab="tab-sobre"><i class="fa-solid fa-book-open"></i> O Projeto</button></li>
                 <li><button class="tab-btn active" data-tab="tab-poemas"><i class="fa-solid fa-headphones"></i> Ouvir Poemas</button></li>
@@ -75,9 +90,10 @@
             
             <!-- MENU LATERAL (SIDEBAR) -->
             <aside class="sidebar" id="main-sidebar">
-                <div class="sidebar-header mobile-only">
+                <div class="sidebar-header">
                     <h3>Índice</h3>
-                    <button class="close-sidebar-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+                    <button class="close-sidebar-btn mobile-only" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+                    <button class="close-sidebar-btn desktop-only" onclick="toggleDesktopSidebar()" title="Ocultar Menu Lateral"><i class="fa-solid fa-chevron-left"></i></button>
                 </div>
                 <div class="sidebar-section">
                     <a href="#" class="sidebar-link" onclick="document.querySelector('[data-tab=\'tab-sobre\']').click(); if(window.innerWidth <= 900) toggleSidebar(); return false;">
@@ -106,7 +122,7 @@
                     <p>Ao apontar a câmera do celular para o QR Code, o público poderá ouvir poesia na voz dos acadêmicos, transformando momentos cotidianos em oportunidades de encontro com a literatura.</p>
                     <p>A iniciativa também tem como propósito fazer a poesia circular pela cidade e chegar a lugares  que normalmente não são considerados espaços literários, levando os poemas para além de bibliotecas, escolas, livrarias e eventos culturais. Assim, a literatura passa a fazer parte do cotidiano, surpreendendo as pessoas em diferentes ambientes e momentos.</p>
                     <p>Um dos principais objetivos do projeto é democratizar o acesso à poesia, valorizar diferentes poetas e estilos literários e aproximar a Academia da comunidade.</p>
-                    <p>Nas escolas, o Primavera Literária ganha uma dimensão especial, podendo ser utilizada nas aulas de Literatura como recurso para despertar o interesse dos estudantes pela poesia, apresentar diferentes autores e estimular a leitura e a expressão literária.</p>
+                    <p>Nas escolas, o Primavera Literária ganha uma dimensão especial, podendo ser utilizada nas aulas de Literatura como recurso para despertar o interesse dos estudantes pela poesia, apresentar diferentes poetas e estimular a leitura e a expressão literária.</p>
                     <p>O Projeto Primavera Literária nasce como uma proposta de participação, integração e inovação, unindo literatura, tecnologia e comunidade.</p>
                     <p class="highlight-text">Uma cidade. Muitas vozes. Muitos poemas. 🌸📖</p>
                     <p class="italic-text">Que tal uma pausa para ouvir um poema?</p>
@@ -123,12 +139,12 @@
                 <div class="filters fade-in">
                     <div class="filter-group filter-search">
                         <label for="filter-text"><i class="fa-solid fa-magnifying-glass"></i> Buscar:</label>
-                        <input type="text" id="filter-text" placeholder="Nome, Autor ou Narrador...">
+                        <input type="text" id="filter-text" placeholder="Nome, Poeta ou Narrador...">
                     </div>
                     <div class="filter-group">
-                        <label for="filter-autor"><i class="fa-solid fa-pen-nib"></i> Autor (Artista):</label>
+                        <label for="filter-autor"><i class="fa-solid fa-pen-nib"></i> Poeta:</label>
                         <select id="filter-autor">
-                            <option value="all">Todos os Autores</option>
+                            <option value="all">Todos os Poetas</option>
                             <!-- Options serão geradas via JS -->
                         </select>
                     </div>
@@ -163,30 +179,35 @@
                     <h3>Academia Cassiense de Letras</h3>
                     <p>“Fomentar a literatura é fazer a palavra circular, despertar leitores e abrir caminhos para novas histórias.”</p>
                     <div class="social-links">
-                        <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://www.facebook.com/academiacassienssedeletras/" target="_blank" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="mailto:contato@academiacassiensedeletras.com.br" target="_blank" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" title="Instagram" class="social-btn instagram"><i class="fa-brands fa-instagram"></i> <span>Instagram</span></a>
+                        <a href="https://www.facebook.com/academiacassienssedeletras/" target="_blank" title="Facebook" class="social-btn facebook"><i class="fa-brands fa-facebook"></i> <span>Facebook</span></a>
                     </div>
                 </div>
                 <div class="footer-col">
-                    <h3 class="footer-title">Realização</h3>
-                    <div class="apoio-logos realization-logo">
-                        <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" class="logo-link-hover">
-                            <img src="assets/images/logo-academia.webp" alt="Academia de Letras" class="logo-transparent">
-                        </a>
-                    </div>
+                    <div class="footer-partners-row">
+                        <div class="footer-realizacao">
+                            <h3 class="footer-title">Realização</h3>
+                            <div class="apoio-logos realization-logo">
+                                <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" class="logo-link-hover">
+                                    <img src="assets/images/logo-academia.webp" alt="Academia de Letras" class="logo-transparent">
+                                </a>
+                            </div>
+                        </div>
 
-                    <h3 class="footer-title">Apoio Cultural</h3>
-                    <div class="apoio-logos">
-                        <a href="https://www.instagram.com/aciccassia/?hl=es" target="_blank" class="logo-link-hover">
-                            <img src="assets/images/logo-acic.webp" alt="ACIC">
-                        </a>
-                        <a href="https://wa.me/553597680605" target="_blank" class="logo-link-hover">
-                            <img src="assets/images/logo-dcom.webp" alt="DCOM">
-                        </a>
-                        <a href="https://www.youtube.com/@DTTVAOVIVO" target="_blank" class="logo-link-hover">
-                            <img src="assets/images/logo-dttv.webp" alt="DTTV Cássia">
-                        </a>
+                        <div class="footer-apoio">
+                            <h3 class="footer-title footer-apoio-title">Apoio Cultural</h3>
+                            <div class="apoio-logos">
+                                <a href="https://www.instagram.com/aciccassia/?hl=es" target="_blank" class="logo-link-hover">
+                                    <img src="assets/images/logo-acic.webp" alt="ACIC">
+                                </a>
+                                <button type="button" class="logo-link-hover supporter-btn" id="dcom-supporter-btn" onclick="openDcomModal(event)" title="Ver contato da DCOM" aria-label="Contato DCOM">
+                                    <img src="assets/images/logo-dcom.webp" alt="DCOM">
+                                </button>
+                                <a href="https://www.youtube.com/@DTTVAOVIVO" target="_blank" class="logo-link-hover">
+                                    <img src="assets/images/logo-dttv.webp" alt="DTTV Cássia">
+                                </a>
+                            </div>
+                        </div>
                     </div>
 
                     <ul class="colab-list mt-20">
@@ -197,14 +218,47 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 Academia de Letras de Cássia/MG - Primavera Literária. Todos os direitos reservados.</p>
+                <p class="developer-info">
+                    Design & Desenvolvimento: Otávio Salerno | Contato: <a href="mailto:taziin9@gmail.com">taziin9@gmail.com</a>
+                </p>
             </div>
         </div>
     </footer>
 
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Alternar modo escuro">
-        <i class="fa-solid fa-moon"></i>
-    </button>
+    <!-- Modal de Contato DCOM (Apoio Cultural) -->
+    <div id="dcom-contact-modal" class="dcom-modal-overlay hidden" onclick="closeDcomModal(event)">
+        <div class="dcom-modal-card" onclick="event.stopPropagation()">
+            <div class="dcom-modal-header">
+                <div class="dcom-header-info">
+                    <img src="assets/images/logo-dcom.webp" alt="DCOM" class="dcom-header-logo">
+                    <div>
+                        <h4 class="dcom-header-title">DCOM Informática</h4>
+                        <span class="dcom-header-badge">Apoio Cultural</span>
+                    </div>
+                </div>
+                <button type="button" class="dcom-modal-close" onclick="closeDcomModal(event)" aria-label="Fechar janela">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="dcom-modal-body">
+                <p class="dcom-modal-desc">Entre em contato ou copie o telefone para falar com a equipe:</p>
+                <div class="dcom-phone-box">
+                    <i class="fa-solid fa-phone"></i>
+                    <span id="dcom-phone-display">(35) 9768-0605</span>
+                </div>
+                <div class="dcom-modal-actions">
+                    <button type="button" class="dcom-action-btn dcom-copy-btn" id="dcom-copy-btn" onclick="copyDcomPhone()">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="dcom-copy-label">Copiar Número</span>
+                    </button>
+                    <a href="https://wa.me/553597680605" target="_blank" rel="noopener noreferrer" class="dcom-action-btn dcom-whatsapp-btn" onclick="closeDcomModal()">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>Conversar no WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Toast Notification -->
     <div id="toast" class="toast hidden">
@@ -213,14 +267,7 @@
 
     <!-- Desktop Modal Overlay -->
     <div id="desktop-poem-modal" class="modal-overlay hidden" onclick="closeDesktopModal(event)">
-        <div class="modal-nav prev-poem" id="modal-nav-prev" onclick="event.stopPropagation(); navigateModal(-1)" title="Poema Anterior">
-            <i class="fa-solid fa-chevron-left"></i>
-            <div class="nav-title" id="prev-poem-title">Anterior</div>
-        </div>
-        <div class="modal-nav next-poem" id="modal-nav-next" onclick="event.stopPropagation(); navigateModal(1)" title="Próximo Poema">
-            <div class="nav-title" id="next-poem-title">Próximo</div>
-            <i class="fa-solid fa-chevron-right"></i>
-        </div>
+
         <div class="modal-content" onclick="event.stopPropagation()">
             <button class="modal-close-btn" onclick="closeDesktopModal()" aria-label="Fechar modal">
                 <i class="fa-solid fa-xmark"></i>
@@ -236,8 +283,13 @@
         </div>
     </div>
 
+
+
+
     <!-- Scripts -->
-    <script src="js/data.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/academicos.js?v=1"></script>
+    <script src="js/data.js?v=2"></script>
+    <script src="js/main.js?v=3"></script>
+    <script type="module" src="js/firebase-db.js"></script>
 </body>
 </html>
