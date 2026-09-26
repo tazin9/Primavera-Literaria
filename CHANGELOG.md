@@ -4,6 +4,16 @@ Este arquivo registra cronologicamente todas as mudanças, novas funcionalidades
 
 ---
 
+## [Versão 1.5] - 25/09/2026 - Poema "As Estrelas" & Modal Universal de Apoiadores Culturais
+
+### 🚀 Novas Funcionalidades e Mudanças:
+- **Novo Poema no Acervo (ID 20 - "As Estrelas")**: Adição do poema "As Estrelas" de autoria de Mário Quintana, declamado por Cirlene de Pádua (Membro Correspondente ACL).
+- **Mídias Otimizadas em Produção**: Conversão e inclusão da fotografia de perfil em WebP (`assets/images/cirlene_de_padua.webp`) e do áudio da declamação via ffmpeg em MP3 (`assets/audio/poema20_as_estrelas.mp3`).
+- **Estruturação Estrófica e Metadados**: Formatação métrica dos quartetos com quebras de linha preservadas, biografia do autor e atualização de `js/data.js` e `registro_poemas.json`.
+- **Modal Universal de Apoiadores Culturais**: Expansão e reformulação dos cards de apoiadores culturais com suporte interativo individualizado para ACIC, DCOM e DTTV, refinamento responsivo no CSS e controle via JavaScript (`css/style.css`, `index.html`, `js/main.js`).
+
+---
+
 ## [Versão 1.4] - 25/09/2026 - Conexão GitHub & Automação de Deploy Seguro
 
 ### 🚀 Novas Funcionalidades e Mudanças:
