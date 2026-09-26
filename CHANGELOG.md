@@ -10,6 +10,8 @@ Este arquivo registra cronologicamente todas as mudanças, novas funcionalidades
 - **Novo Poema no Acervo (ID 20 - "As Estrelas")**: Adição do poema "As Estrelas" de autoria de Mário Quintana, declamado por Cirlene de Pádua (Membro Correspondente ACL).
 - **Mídias Otimizadas em Produção**: Conversão e inclusão da fotografia de perfil em WebP (`assets/images/cirlene_de_padua.webp`) e do áudio da declamação via ffmpeg em MP3 (`assets/audio/poema20_as_estrelas.mp3`).
 - **Estruturação Estrófica e Metadados**: Formatação métrica dos quartetos com quebras de linha preservadas, biografia do autor e atualização de `js/data.js` e `registro_poemas.json`.
+- **Biografia de Patativa do Assaré (ID 11 - "Vaca Estrela e Boi Fubá")**: Inclusão da biografia e homenagem poética proferida por Armando Fernandes Filho, contextualizando a vida do poeta do Cariri, suas obras e a declamação histórica.
+- **Biografia de João de Mello Macedo (ID 3 - "Arribada")**: Inclusão da biografia completa extraída da narrativa de Pedro Spósito, resgatando a história de Cássia, da Semana de Arte Moderna de 1922 e a fundação de Macedônia/SP.
 - **Modal Universal de Apoiadores Culturais**: Expansão e reformulação dos cards de apoiadores culturais com suporte interativo individualizado para ACIC, DCOM e DTTV, refinamento responsivo no CSS e controle via JavaScript (`css/style.css`, `index.html`, `js/main.js`).
 
 ---
