@@ -5,6 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Primavera Literária | Academia Cassiense de Letras</title>
 
+    <!-- GitHub Pages: devolve o endereço do poema (/slug) que o 404.html mandou em ?rota= -->
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var rota = params.get('rota');
+            if (rota && rota.charAt(0) === '/' && rota.indexOf('//') === -1) {
+                params.delete('rota');
+                var resto = params.toString();
+                window.history.replaceState(null, '', rota + (resto ? '?' + resto : '') + window.location.hash);
+            }
+        })();
+    </script>
+
     <!-- Metatags Open Graph (WhatsApp, Facebook, LinkedIn, etc.) -->
     <meta property="og:title" content="Primavera Literária | Academia Cassiense de Letras" />
     <meta property="og:description" content="Aproxime-se da literatura e ouça poesias através de nossa iniciativa espalhada pela cidade." />

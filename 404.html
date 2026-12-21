@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Primavera Literária | Academia Cassiense de Letras</title>
+    <!--
+        GitHub Pages não tem reescrita de rotas como o _redirects do Netlify.
+        Links como /o-ensinamento caem nesta página; ela manda o visitante para
+        a página principal levando o caminho em ?rota=, e o script no topo do
+        index.html devolve o endereço original antes do main.js ler o slug.
+    -->
+    <script>
+        (function () {
+            var l = window.location;
+            var rota = l.pathname.replace(/\/+$/, '');
+            var extra = l.search ? '&' + l.search.slice(1) : '';
+            l.replace(l.protocol + '//' + l.host + '/?rota=' + encodeURIComponent(rota) + extra + l.hash);
+        })();
+    </script>
+</head>
+<body></body>
+</html>

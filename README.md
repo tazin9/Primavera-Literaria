@@ -51,7 +51,7 @@ Através de totens e placas interativas com **QR Codes** distribuídos por ponto
 - **Frontend Core**: HTML5 Semântico, CSS3 Moderno (Vanilla com Variáveis CSS e Flexbox/Grid).
 - **Lógica e Interatividade**: JavaScript ES6+ Puro (Modular e Reativo).
 - **Formatos de Mídia**: Áudio em MP3 (amostragem equalizada via `ffmpeg`) e Imagens em WebP (otimizadas via `Pillow`).
-- **Hospedagem & CDN**: Netlify com roteamento dinâmico via `_redirects` e políticas de cache via `_headers`.
+- **Hospedagem**: GitHub Pages com domínio próprio (`CNAME`); links diretos dos poemas (`/slug`) funcionam pelo `404.html`. Os arquivos `netlify.toml`, `_redirects` e `_headers` ficam só para o Netlify.
 - **Deploy & Versionamento**: Git e GitHub com pipeline automatizada de validação de sintaxe e rollback instantâneo de segurança.
 
 ---
