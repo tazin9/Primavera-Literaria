@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- Segurança: no GitHub Pages o arquivo _headers não vale, então a política fica aqui.
+         Libera só o próprio site, Google Analytics, Google Fonts, Font Awesome (cdnjs) e o Firebase do contador de plays. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.gstatic.com https://*.firebaseio.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.firebaseio.com https://*.firebasedatabase.app; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Primavera Literária | Academia Cassiense de Letras</title>
 
     <!-- GitHub Pages: devolve o endereço do poema (/slug) que o 404.html mandou em ?rota= -->
@@ -55,7 +60,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     
     <!-- Ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
     
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -192,8 +197,8 @@
                     <h3>Academia Cassiense de Letras</h3>
                     <p>“Fomentar a literatura é fazer a palavra circular, despertar leitores e abrir caminhos para novas histórias.”</p>
                     <div class="social-links">
-                        <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" title="Instagram" class="social-btn instagram"><i class="fa-brands fa-instagram"></i> <span>Instagram</span></a>
-                        <a href="https://www.facebook.com/academiacassienssedeletras/" target="_blank" title="Facebook" class="social-btn facebook"><i class="fa-brands fa-facebook"></i> <span>Facebook</span></a>
+                        <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" rel="noopener noreferrer" title="Instagram" class="social-btn instagram"><i class="fa-brands fa-instagram"></i> <span>Instagram</span></a>
+                        <a href="https://www.facebook.com/academiacassienssedeletras/" target="_blank" rel="noopener noreferrer" title="Facebook" class="social-btn facebook"><i class="fa-brands fa-facebook"></i> <span>Facebook</span></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -201,7 +206,7 @@
                         <div class="footer-realizacao">
                             <h3 class="footer-title">Realização</h3>
                             <div class="apoio-logos realization-logo">
-                                <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" class="logo-link-hover">
+                                <a href="https://www.instagram.com/academiacassiensedeletras/" target="_blank" rel="noopener noreferrer" class="logo-link-hover">
                                     <img src="assets/images/logo-academia.webp" alt="Academia de Letras" class="logo-transparent">
                                 </a>
                             </div>
